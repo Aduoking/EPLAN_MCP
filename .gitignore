@@ -1,0 +1,11 @@
+/local/
+__pycache__/
+*.pyc
+*.dll
+*.exe
+*.elk
+*.edb/
+*.zw*
+*.pdf
+.env
+.vscode/
