@@ -1,0 +1,19 @@
+using System;
+using System.IO;
+using System.Reflection;
+using Eplan.EplApi.Scripting;
+
+public class EplanMcpEntry {
+    [Start]
+    public void Run() {
+        string folder = @"@JOB@";
+        try {
+            Assembly lib = Assembly.Load(File.ReadAllBytes(@"@DLL@"));
+            object response = lib.GetType("Drawing").GetMethod("Run").Invoke(null,
+                new object[] { File.ReadAllText(Path.Combine(folder, "request.json")) });
+            File.WriteAllText(Path.Combine(folder,"reply.json"), (string)response);
+        } catch (Exception ex) {
+            File.WriteAllText(Path.Combine(folder,"error.txt"), ex.GetBaseException().ToString());
+        }
+    }
+}

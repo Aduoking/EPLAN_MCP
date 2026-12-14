@@ -1,0 +1,17 @@
+{
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/__pycache__": true,
+      "local/bin": true,
+      "local/jobs": true
+    },
+    "search.exclude": {
+      "local/**": true
+    }
+  }
+}
